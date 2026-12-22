@@ -92,8 +92,8 @@ func (s *switcher) advance(from state, m move) bool {
 func exhausted(d decision, files []login, now time.Time) decision {
 	var earliest time.Time
 	for _, f := range files {
-		if status := f.status(now); (status == "limited" || status == "paused") && (earliest.IsZero() || f.Retry.Before(earliest)) {
-			earliest = f.Retry
+		if status := f.status(now); (status == "limited" || status == "paused") && (earliest.IsZero() || f.retryAt(now).Before(earliest)) {
+			earliest = f.retryAt(now)
 		}
 	}
 	if !d.Reject || earliest.IsZero() {

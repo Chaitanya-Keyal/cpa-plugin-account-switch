@@ -124,6 +124,15 @@ func (f login) status(now time.Time) string {
 	return "paused"
 }
 
+// retryAt is when the login can be used again. After a later short error, CPA's
+// time can be earlier than the reset of a usage limit that still holds.
+func (f login) retryAt(now time.Time) time.Time {
+	if f.status(now) == "limited" && f.Limit.After(f.Retry) {
+		return f.Limit
+	}
+	return f.Retry
+}
+
 // leave is the reason automatic mode moves away from the login, or empty.
 func (f login) leave(now time.Time) string {
 	status := f.status(now)
@@ -193,8 +202,8 @@ func (s *switcher) accounts(req pluginapi.ManagementRequest, files []login) plug
 			return failure(503, "cannot read account details")
 		}
 		a := account{ID: f.Index, Email: nullable(f.Email), AccountID: nullable(doc.JSON.AccountID), Plan: doc.JSON.Plan, Status: f.status(now)}
-		if f.Retry.After(now) {
-			a.RetryAt = &f.Retry
+		if at := f.retryAt(now); at.After(now) {
+			a.RetryAt = &at
 		}
 		out.Accounts = append(out.Accounts, a)
 	}

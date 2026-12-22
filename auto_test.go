@@ -238,6 +238,10 @@ func TestRememberedLimit(t *testing.T) {
 	if got := status(now.Add(11 * time.Minute)); got != "paused" {
 		t.Fatal("remembered past its reset", got)
 	}
+	set(login{Index: "a", Message: "stream closed", Retry: now.Add(time.Minute)})
+	if files, _ := s.logins(); !files[0].retryAt(now).Equal(now.Add(10 * time.Minute)) {
+		t.Fatal("wrong reset time", files[0].retryAt(now))
+	}
 	report(success(now.Add(time.Second)))
 	if got := status(now); got != "paused" {
 		t.Fatal("remembered after a success", got)
