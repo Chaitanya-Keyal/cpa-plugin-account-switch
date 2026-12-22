@@ -37,7 +37,7 @@ func TestAuthenticationBeforeCallbacks(t *testing.T) {
 	if !s.configure(config(path, fakeKey)) {
 		t.Fatal("valid config refused")
 	}
-	for _, route := range []string{"accounts", "select"} {
+	for _, route := range []string{"accounts", "select", "auto"} {
 		r := resource(route)
 		r.Query.Set("key", fakeKey)
 		for _, headers := range [][]string{nil, {fakeKey}, {"Bearer " + fakeKey + "x"}, {"Bearer " + fakeKey, "Bearer " + fakeKey}} {
@@ -78,7 +78,7 @@ func TestSwitchAndRestart(t *testing.T) {
 	}
 	sel := resource("select")
 	got := s.serve(sel)
-	want := `{"schemaVersion":1,"selected":"a","accounts":[{"id":"a","email":null,"accountId":null,"plan":"plus","status":"ok","retryAt":null}]}`
+	want := `{"schemaVersion":1,"selected":"a","auto":false,"lastAutoSwitch":null,"accounts":[{"id":"a","email":null,"accountId":null,"plan":"plus","status":"ok","retryAt":null}]}`
 	if got.StatusCode != 200 || string(got.Body) != want || got.Headers.Get("Cache-Control") != "no-store" {
 		t.Fatalf("response: %s", got.Body)
 	}
@@ -107,7 +107,7 @@ func TestSwitchAndRestart(t *testing.T) {
 	if err := os.WriteFile(path, []byte(`"a" trailing garbage`), 0600); err != nil {
 		t.Fatal(err)
 	}
-	if !s.configure(config(path, fakeKey)) || s.selected != "" {
+	if !s.configure(config(path, fakeKey)) || s.state.Selected != "" {
 		t.Fatal("accepted corrupt state")
 	}
 }
@@ -141,7 +141,7 @@ func TestCodexAPIKeyRouteIsIndependent(t *testing.T) {
 	old := host
 	defer func() { host = old }()
 	host = func(string, any, any) bool { t.Fatal("API-key-only route consulted OAuth inventory"); return false }
-	s := switcher{selected: "a"}
+	s := switcher{state: state{Selected: "a"}}
 	r := pluginapi.SchedulerPickRequest{Providers: []string{"codex"}, Model: "api/other", Candidates: []pluginapi.SchedulerAuthCandidate{{Provider: "codex", ID: "codex:apikey:example", Attributes: map[string]string{"source": "config:codex[example]", "config_index": "0", "auth_kind": "apikey"}}}}
 	if d := s.pick(r); d.Handled || len(d.ExcludeCandidates) != 0 {
 		t.Fatal(d)
