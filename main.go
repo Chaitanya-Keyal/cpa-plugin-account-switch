@@ -57,7 +57,7 @@ func handleMethod(method string, raw []byte) ([]byte, error) {
 			"schema_version": pluginabi.SchemaVersion,
 			"metadata": pluginapi.Metadata{
 				Name:             "account-switch",
-				Version:          "0.1.0",
+				Version:          "0.2.0",
 				Author:           "Chaitanya Keyal",
 				GitHubRepository: "https://github.com/Chaitanya-Keyal/cpa-plugin-account-switch",
 			},
