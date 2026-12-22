@@ -2,7 +2,7 @@
 
 Choose which ChatGPT login [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) uses for Codex requests. The choice applies to all clients of the proxy, including model calls from other plugins. It does not switch automatically when a login hits a limit.
 
-Use it with [cswap](https://github.com/NamanJindal121/claudex-swap) v0.3.0 or newer, which shows and switches the account after `cswap codex proxy --setup <address>` ([guide](https://github.com/NamanJindal121/claudex-swap/blob/main/docs/codex.md#the-account-a-proxy-uses)). [ccp](https://github.com/Chaitanya-Keyal/cc-with-proxy) shows it in `/usage`. Other clients can use the [HTTP API](#switch-accounts).
+Use it with [cswap](https://github.com/NamanJindal121/claudex-swap) v0.3.0 or newer, which shows and switches the account after `cswap codex proxy --setup <address>` ([guide](https://github.com/NamanJindal121/claudex-swap/blob/main/docs/codex.md#the-account-a-proxy-uses)). [ccp](https://github.com/Chaitanya-Keyal/cc-with-proxy) v0.8.3 or newer shows it in `/usage`. Other clients can use the [HTTP API](#switch-accounts).
 
 ## Install
 
