@@ -2,9 +2,16 @@
 
 Choose which ChatGPT login [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) uses for Codex requests. The choice applies to all clients of the proxy, including model calls from other plugins. It does not switch automatically when a login hits a limit.
 
+Use it with [cswap](https://github.com/NamanJindal121/claudex-swap) v0.3.0 or newer, which shows and switches the account after `cswap codex proxy --setup <address>` ([guide](https://github.com/NamanJindal121/claudex-swap/blob/main/docs/codex.md#the-account-a-proxy-uses)). [ccp](https://github.com/Chaitanya-Keyal/cc-with-proxy) v0.8.3 or newer shows it in `/usage`. Other clients can use the [HTTP API](#switch-accounts).
+
 ## Install
 
-Run `make` with Go 1.26.10 or newer and a C compiler. Copy `account-switch.so` (`.dylib` on macOS, `.dll` on Windows) into CPA's plugin directory. This plugin targets CPA v8.1.23.
+Get the plugin library, `account-switch.so` (`.dylib` on macOS, `.dll` on Windows), in one of two ways:
+
+- **Download:** take the zip for CPA's system and processor from the [releases page](https://github.com/Chaitanya-Keyal/cpa-plugin-account-switch/releases) and unpack it. `checksums.txt` there lists each zip's SHA-256. The Linux builds need glibc 2.35 or newer.
+- **Build:** run `make` with Go 1.26.10 or newer and a C compiler.
+
+Copy the library into CPA's plugin directory, add the config below and restart CPA. This plugin targets CPA v8.1.23.
 
 ```yaml
 plugins:
